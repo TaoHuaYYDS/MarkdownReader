@@ -74,8 +74,6 @@ MarkdownReader/
 ├── LICENSE                       # MIT 许可证（Copyright © 2026 TaoHua）
 ├── THIRD-PARTY-NOTICES.md        # 第三方组件与许可证声明
 ├── readme.md                     # 本说明（Git 仓库首页介绍）
-├── Prompt.md / docs/             # 仅本地保留的交接与设计文档（已 gitignore，不进入公开仓库）
-├── .workbuddy/                   # WorkBuddy 工作区内部数据（已 gitignore，不提交）
 └── src/                          # 所有代码、测试、Web 源码与 .NET 工程配置
     ├── MarkdownReader.sln
     ├── global.json               # 锁定 .NET SDK 10.0.401（在 src/ 下执行 dotnet 时生效）
