@@ -1,0 +1,195 @@
+/* 扩展语法样式：定义列表、缩写、行内扩展、提示块、容器、文内目录。只使用现有 --mr-* token。 */
+
+dl {
+  margin: 12px 0 16px;
+}
+
+dt {
+  font-weight: 600;
+  color: var(--mr-text);
+  margin-top: 10px;
+}
+
+dd {
+  margin: 4px 0 8px 22px;
+  color: var(--mr-text-secondary);
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--mr-text-muted);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+mark {
+  background-color: var(--mr-warning-bg);
+  color: var(--mr-text);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+ins {
+  text-decoration: underline;
+  text-decoration-color: var(--mr-success);
+  text-underline-offset: 2px;
+}
+
+del {
+  color: var(--mr-text-muted);
+}
+
+sub,
+sup {
+  line-height: 0;
+  font-size: 0.8em;
+}
+
+/* GitHub Alerts 与容器共用 .mr-callout 外观；语义色在对应 *-bg 上对比度 ≥ 4.5（见设计 §3.6.5）。 */
+.mr-callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--mr-info);
+  border-radius: 6px;
+  background-color: var(--mr-info-bg);
+  color: var(--mr-text);
+  overflow-wrap: anywhere;
+}
+
+.mr-callout-title {
+  font-weight: 600;
+  font-size: 0.95em;
+  margin: 0 0 6px;
+  color: var(--mr-info);
+}
+
+.mr-callout-body {
+  margin: 0;
+}
+
+.mr-callout p:first-child {
+  margin-top: 0;
+}
+
+.mr-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.mr-callout-note,
+.mr-callout-info {
+  border-left-color: var(--mr-info);
+  background-color: var(--mr-info-bg);
+}
+
+.mr-callout-note .mr-callout-title,
+.mr-callout-info .mr-callout-title {
+  color: var(--mr-info);
+}
+
+.mr-callout-tip {
+  border-left-color: var(--mr-success);
+  background-color: var(--mr-success-bg);
+}
+
+.mr-callout-tip .mr-callout-title {
+  color: var(--mr-success);
+}
+
+.mr-callout-warning {
+  border-left-color: var(--mr-warning);
+  background-color: var(--mr-warning-bg);
+}
+
+.mr-callout-warning .mr-callout-title {
+  color: var(--mr-warning);
+}
+
+.mr-callout-caution,
+.mr-callout-danger {
+  border-left-color: var(--mr-danger);
+  background-color: var(--mr-danger-bg);
+}
+
+.mr-callout-caution .mr-callout-title,
+.mr-callout-danger .mr-callout-title {
+  color: var(--mr-danger);
+}
+
+.mr-callout-important {
+  border-left-color: var(--mr-accent);
+  background-color: var(--mr-bg-elevated);
+}
+
+.mr-callout-important .mr-callout-title {
+  color: var(--mr-accent);
+}
+
+.mr-container-details {
+  margin: 16px 0;
+  padding: 10px 16px;
+  border: 1px solid var(--mr-border);
+  border-radius: 8px;
+  background-color: var(--mr-bg-elevated);
+  color: var(--mr-text);
+}
+
+.mr-container-summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--mr-text);
+  user-select: none;
+}
+
+.mr-container-summary:focus-visible {
+  outline: 2px solid var(--mr-accent);
+  outline-offset: 2px;
+}
+
+.mr-container-body {
+  margin-top: 10px;
+}
+
+.mr-container-body p:first-child {
+  margin-top: 0;
+}
+
+.mr-container-body p:last-child {
+  margin-bottom: 0;
+}
+
+.mr-toc {
+  margin: 16px 0;
+  padding: 10px 16px;
+  border: 1px solid var(--mr-border);
+  border-radius: 8px;
+  background-color: var(--mr-bg-elevated);
+}
+
+.mr-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mr-toc-list .mr-toc-list {
+  padding-left: 18px;
+}
+
+.mr-toc-list li {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.mr-toc-list a {
+  color: var(--mr-link);
+  text-decoration: none;
+}
+
+.mr-toc-list a:hover {
+  text-decoration: underline;
+}
+
+.mr-toc-empty {
+  color: var(--mr-text-muted);
+  margin: 0;
+}

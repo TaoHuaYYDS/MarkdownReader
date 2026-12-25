@@ -1,0 +1,431 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MarkdownReader.App.ViewModels"
+        x:Class="MarkdownReader.App.Views.SettingsWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="960"
+        Height="620"
+        CanResize="False"
+        WindowDecorations="None"
+        WindowStartupLocation="CenterOwner"
+        Title="设置"
+        Background="{DynamicResource MrBgApp}"
+        Foreground="{DynamicResource MrText}">
+  <Window.Resources>
+    <StreamGeometry x:Key="MenuIconTheme">M8,2 C11.5,2 14.2,4.6 14.2,7.6 C14.2,10.5 11.7,13 8.6,13 C7.1,13 6.4,12.2 6.4,11.4 C6.4,10.5 7.1,10.1 7.8,9.8 C8.7,9.4 9.1,8.6 9.1,8 C9.1,6.2 6.5,5.4 5.2,6.4 C3.8,7.5 2.2,6.6 2.4,5.3 C2.8,3.3 5.2,2 8,2 Z</StreamGeometry>
+    <StreamGeometry x:Key="MenuIconLayout">M2,2.5 H14 V13.5 H2 Z M7.2,2.5 V13.5</StreamGeometry>
+    <StreamGeometry x:Key="MenuIconContext">M2.5,3.5 H13.5 M2.5,8 H13.5 M2.5,12.5 H9.5</StreamGeometry>
+    <StreamGeometry x:Key="CloseCross">M0.6,0.6 L9.4,9.4 M9.4,0.6 L0.6,9.4</StreamGeometry>
+  </Window.Resources>
+
+  <Window.Styles>
+    <Style Selector="Button.menu-item">
+      <Setter Property="Height" Value="40" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="{DynamicResource MrText}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.menu-item:pointerover">
+      <Setter Property="Background" Value="{DynamicResource MrBgHover}" />
+    </Style>
+    <Style Selector="Button.menu-item.active">
+      <Setter Property="Background" Value="{DynamicResource MrBgActive}" />
+      <Setter Property="Foreground" Value="{DynamicResource MrAccent}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.menu-item.active Path">
+      <Setter Property="Stroke" Value="{DynamicResource MrAccent}" />
+    </Style>
+    <Style Selector="Button.icon-button">
+      <Setter Property="Width" Value="30" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.icon-button:pointerover">
+      <Setter Property="Background" Value="{DynamicResource MrBgHover}" />
+    </Style>
+    <Style Selector="Button.option-card">
+      <Setter Property="Padding" Value="14" />
+      <Setter Property="Background" Value="{DynamicResource MrBgElevated}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource MrBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.option-card:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource MrBorderStrong}" />
+      <Setter Property="Background" Value="{DynamicResource MrBgHover}" />
+    </Style>
+    <Style Selector="Button.option-card.selected">
+      <Setter Property="BorderBrush" Value="{DynamicResource MrAccent}" />
+      <Setter Property="Background" Value="{DynamicResource MrBgElevated}" />
+    </Style>
+    <Style Selector="Button.segment">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Background" Value="{DynamicResource MrBgElevated}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource MrBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="{DynamicResource MrTextSecondary}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.segment:pointerover">
+      <Setter Property="Background" Value="{DynamicResource MrBgHover}" />
+    </Style>
+    <Style Selector="Button.segment.active">
+      <Setter Property="Background" Value="{DynamicResource MrBgActive}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource MrAccent}" />
+      <Setter Property="Foreground" Value="{DynamicResource MrAccent}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.segment:disabled">
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+    <Style Selector="Button.step">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="{DynamicResource MrBgHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource MrText}" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.ghost">
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="16,0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource MrBorderStrong}" />
+      <Setter Property="Foreground" Value="{DynamicResource MrText}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.done">
+      <Setter Property="Height" Value="34" />
+      <Setter Property="Padding" Value="26,0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Background" Value="{DynamicResource MrAccent}" />
+      <Setter Property="Foreground" Value="{DynamicResource MrAccentContrast}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.done:pointerover">
+      <Setter Property="Background" Value="{DynamicResource MrAccentHover}" />
+    </Style>
+    <Style Selector="ComboBox.option-combo">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="CornerRadius" Value="7" />
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="208,*">
+    <Border Grid.Column="0"
+            Background="{DynamicResource MrBgSidebar}"
+            BorderBrush="{DynamicResource MrBorder}"
+            BorderThickness="0,0,1,0"
+            PointerPressed="OnTitleBarPointerPressed">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Margin="22,24,16,18" Spacing="4">
+          <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource MrText}" Text="设置" />
+          <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" Text="外观、布局与阅读偏好" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="12,4,12,0" Spacing="4">
+          <Button x:Name="MenuThemeButton" Classes="menu-item" Classes.active="True" Click="OnMenuThemeClick">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+              <Path Width="15" Height="15" Stretch="Uniform" Data="{StaticResource MenuIconTheme}" Stroke="{DynamicResource MrTextSecondary}" StrokeThickness="1.3" StrokeJoin="Round" />
+              <TextBlock VerticalAlignment="Center" Text="外观主题" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="MenuLayoutButton" Classes="menu-item" Click="OnMenuLayoutClick">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+              <Path Width="15" Height="15" Stretch="Uniform" Data="{StaticResource MenuIconLayout}" Stroke="{DynamicResource MrTextSecondary}" StrokeThickness="1.3" StrokeJoin="Round" />
+              <TextBlock VerticalAlignment="Center" Text="面板布局" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="MenuTypographyButton" Classes="menu-item" Click="OnMenuTypographyClick">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+              <TextBlock Width="15" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="Bold" Text="Aa" />
+              <TextBlock VerticalAlignment="Center" Text="字体与排版" />
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="MenuContextMenuButton" Classes="menu-item" Click="OnMenuContextMenuClick">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+              <Path Width="15" Height="15" Stretch="Uniform" Data="{StaticResource MenuIconContext}" Stroke="{DynamicResource MrTextSecondary}" StrokeThickness="1.4" StrokeLineCap="Round" />
+              <TextBlock VerticalAlignment="Center" Text="右键与关联" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Margin="22,0,16,20" FontSize="11" Foreground="{DynamicResource MrTextMuted}" Text="MarkdownReader" />
+      </Grid>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="50,*,52">
+      <Border Grid.Row="0" PointerPressed="OnTitleBarPointerPressed">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock x:Name="PageTitleText" Grid.Column="0" Margin="28,0,0,0" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold" Text="外观主题" />
+          <Button Grid.Column="1" Classes="icon-button" Margin="0,0,14,0" VerticalAlignment="Center" Click="OnCloseClick" ToolTip.Tip="关闭设置">
+            <Path Width="11" Height="11" Data="{StaticResource CloseCross}" Stroke="{DynamicResource MrTextSecondary}" StrokeThickness="1.3" StrokeLineCap="Round" />
+          </Button>
+        </Grid>
+      </Border>
+
+      <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid Margin="24,4,24,16">
+          <!-- 页 1：外观主题 -->
+          <StackPanel x:Name="ThemePage" Spacing="14">
+            <TextBlock FontSize="12" Foreground="{DynamicResource MrTextMuted}" Text="选择应用外壳与正文共用的配色皮肤，切换后立即生效并自动保存。" />
+            <ItemsControl ItemsSource="{Binding Themes}" Margin="-5,0,-5,0">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="2" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ThemeOptionViewModel">
+                  <Button Classes="option-card" Classes.selected="{Binding IsSelected}" Margin="5" Padding="14" Click="OnThemeClick">
+                    <StackPanel Spacing="12">
+                      <Border Height="96" CornerRadius="7" Background="{Binding SwatchBrush}" BorderBrush="{DynamicResource MrBorderStrong}" BorderThickness="1" ClipToBounds="True">
+                        <Panel>
+                          <Border Height="20" VerticalAlignment="Top" Background="{Binding AppBrush}" />
+                          <Border Width="56" Margin="0,20,0,0" HorizontalAlignment="Left" Background="{Binding SidebarBrush}" />
+                          <StackPanel Margin="70,34,20,0" Spacing="8">
+                            <Border Width="110" Height="8" CornerRadius="4" HorizontalAlignment="Left" Background="{Binding AccentBrush}" />
+                            <Border Width="190" Height="5" CornerRadius="2" HorizontalAlignment="Left" Background="{DynamicResource MrBorderStrong}" Opacity="0.6" />
+                            <Border Width="160" Height="5" CornerRadius="2" HorizontalAlignment="Left" Background="{DynamicResource MrBorderStrong}" Opacity="0.6" />
+                          </StackPanel>
+                        </Panel>
+                      </Border>
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" Text="{Binding DisplayName}" />
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource MrAccent}" IsVisible="{Binding IsSelected}" Text="✓ 当前使用" />
+                      </Grid>
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+
+          <!-- 页 2：面板布局 -->
+          <StackPanel x:Name="LayoutPage" Spacing="14" IsVisible="False">
+            <TextBlock FontSize="12" Foreground="{DynamicResource MrTextMuted}" Text="选择左右侧栏的排列方式。蓝色代表文件浏览器，灰色代表文档目录，浅底框代表正文阅读区。" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+              <Button Grid.Row="0" Grid.Column="0" Classes="option-card" Classes.selected="{Binding IsLeftExplorerRightOutline}" Tag="LeftExplorerRightOutline" Click="OnLayoutOptionClick">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                  <Canvas Grid.Column="0" Width="84" Height="52" VerticalAlignment="Center">
+                    <Border Canvas.Left="0" Canvas.Top="0" Width="19" Height="52" CornerRadius="2" Background="{DynamicResource MrAccent}" />
+                    <Border Canvas.Left="23" Canvas.Top="0" Width="38" Height="52" CornerRadius="2" Background="{DynamicResource MrBgHover}" BorderBrush="{DynamicResource MrBorderStrong}" BorderThickness="1" />
+                    <Border Canvas.Left="65" Canvas.Top="0" Width="19" Height="52" CornerRadius="2" Background="{DynamicResource MrBorderStrong}" />
+                  </Canvas>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                    <TextBlock FontSize="13" FontWeight="SemiBold" Text="文件在左 · 目录在右" />
+                    <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="经典三栏阅读布局" />
+                  </StackPanel>
+                </Grid>
+              </Button>
+              <Button Grid.Row="0" Grid.Column="1" Classes="option-card" Classes.selected="{Binding IsLeftOutlineRightExplorer}" Tag="LeftOutlineRightExplorer" Click="OnLayoutOptionClick">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                  <Canvas Grid.Column="0" Width="84" Height="52" VerticalAlignment="Center">
+                    <Border Canvas.Left="0" Canvas.Top="0" Width="19" Height="52" CornerRadius="2" Background="{DynamicResource MrBorderStrong}" />
+                    <Border Canvas.Left="23" Canvas.Top="0" Width="38" Height="52" CornerRadius="2" Background="{DynamicResource MrBgHover}" BorderBrush="{DynamicResource MrBorderStrong}" BorderThickness="1" />
+                    <Border Canvas.Left="65" Canvas.Top="0" Width="19" Height="52" CornerRadius="2" Background="{DynamicResource MrAccent}" />
+                  </Canvas>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                    <TextBlock FontSize="13" FontWeight="SemiBold" Text="目录在左 · 文件在右" />
+                    <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="左右互换侧栏位置" />
+                  </StackPanel>
+                </Grid>
+              </Button>
+              <Button Grid.Row="1" Grid.Column="0" Classes="option-card" Classes.selected="{Binding IsLeftStacked}" Tag="LeftStacked" Click="OnLayoutOptionClick">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                  <Canvas Grid.Column="0" Width="84" Height="52" VerticalAlignment="Center">
+                    <Border Canvas.Left="0" Canvas.Top="0" Width="19" Height="25" CornerRadius="2" Background="{DynamicResource MrAccent}" />
+                    <Border Canvas.Left="0" Canvas.Top="27" Width="19" Height="25" CornerRadius="2" Background="{DynamicResource MrBorderStrong}" />
+                    <Border Canvas.Left="23" Canvas.Top="0" Width="61" Height="52" CornerRadius="2" Background="{DynamicResource MrBgHover}" BorderBrush="{DynamicResource MrBorderStrong}" BorderThickness="1" />
+                  </Canvas>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                    <TextBlock FontSize="13" FontWeight="SemiBold" Text="左侧上下分栏" />
+                    <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="文件与目录同列上下叠放" />
+                  </StackPanel>
+                </Grid>
+              </Button>
+              <Button Grid.Row="1" Grid.Column="1" Classes="option-card" Classes.selected="{Binding IsRightStacked}" Tag="RightStacked" Click="OnLayoutOptionClick">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                  <Canvas Grid.Column="0" Width="84" Height="52" VerticalAlignment="Center">
+                    <Border Canvas.Left="0" Canvas.Top="0" Width="61" Height="52" CornerRadius="2" Background="{DynamicResource MrBgHover}" BorderBrush="{DynamicResource MrBorderStrong}" BorderThickness="1" />
+                    <Border Canvas.Left="65" Canvas.Top="0" Width="19" Height="25" CornerRadius="2" Background="{DynamicResource MrAccent}" />
+                    <Border Canvas.Left="65" Canvas.Top="27" Width="19" Height="25" CornerRadius="2" Background="{DynamicResource MrBorderStrong}" />
+                  </Canvas>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                    <TextBlock FontSize="13" FontWeight="SemiBold" Text="右侧上下分栏" />
+                    <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="两面板同列位于阅读区右侧" />
+                  </StackPanel>
+                </Grid>
+              </Button>
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource MrBorder}" Margin="0,4" />
+
+            <StackPanel Spacing="8">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock FontSize="13" FontWeight="SemiBold" Text="上下排列顺序" />
+                <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" VerticalAlignment="Center" Text="仅在上下面板分栏时可选，用于上下互换" />
+              </StackPanel>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsEnabled="{Binding IsStackedLayout}">
+                <Button Grid.Column="0" Classes="segment" Classes.active="{Binding IsStackExplorerTop}" Tag="ExplorerTop" Click="OnStackOrderClick" Content="文件浏览器在上" />
+                <Button Grid.Column="1" Classes="segment" Classes.active="{Binding IsStackOutlineTop}" Tag="OutlineTop" Click="OnStackOrderClick" Content="文档目录在上" />
+              </Grid>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- 页 3：字体与排版 -->
+          <StackPanel x:Name="TypographyPage" IsVisible="False">
+            <Border BorderBrush="{DynamicResource MrBorder}" BorderThickness="0,0,0,1" Padding="0,14">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
+                  <TextBlock FontSize="13.5" FontWeight="SemiBold" Text="字号" />
+                  <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" Text="调整正文字体大小（13–28px）" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                  <Button Classes="step" Click="OnFontDecreaseClick" Content="−" />
+                  <Border Width="64" Height="32" CornerRadius="7" Background="{DynamicResource MrBgHover}">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13" Text="{Binding Typography.FontSizeText}" />
+                  </Border>
+                  <Button Classes="step" Click="OnFontIncreaseClick" Content="+" />
+                </StackPanel>
+              </Grid>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource MrBorder}" BorderThickness="0,0,0,1" Padding="0,14">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
+                  <TextBlock FontSize="13.5" FontWeight="SemiBold" Text="字体" />
+                  <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" Text="正文字体家族，代码块保持等宽字体" />
+                </StackPanel>
+                <ComboBox Grid.Column="1" Classes="option-combo" Width="240" ItemsSource="{Binding Typography.FontOptions}" SelectedItem="{Binding Typography.SelectedFontOption, Mode=TwoWay}" />
+              </Grid>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource MrBorder}" BorderThickness="0,0,0,1" Padding="0,14">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
+                  <TextBlock FontSize="13.5" FontWeight="SemiBold" Text="行距" />
+                  <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" Text="调整正文行间距（1.30–2.20）" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                  <Button Classes="step" Click="OnLineHeightDecreaseClick" Content="−" />
+                  <Border Width="64" Height="32" CornerRadius="7" Background="{DynamicResource MrBgHover}">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13" Text="{Binding Typography.LineHeightText}" />
+                  </Border>
+                  <Button Classes="step" Click="OnLineHeightIncreaseClick" Content="+" />
+                </StackPanel>
+              </Grid>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource MrBorder}" BorderThickness="0,0,0,1" Padding="0,14">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
+                  <TextBlock FontSize="13.5" FontWeight="SemiBold" Text="阅读宽度" />
+                  <TextBlock FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" Text="宽屏自适应伸展，或限制为舒适居中宽度" />
+                </StackPanel>
+                <ComboBox Grid.Column="1" Classes="option-combo" Width="200" ItemsSource="{Binding Typography.ReadingWidthOptions}" SelectedItem="{Binding Typography.SelectedReadingWidthOption, Mode=TwoWay}" />
+              </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+              <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource MrTextMuted}" Text="将以上排版参数恢复为初始默认值" />
+              <Button Grid.Column="1" Classes="ghost" Click="OnResetTypographyClick" Content="恢复默认排版" />
+            </Grid>
+          </StackPanel>
+
+
+          <!-- 页 4：右键菜单 -->
+          <StackPanel x:Name="ContextMenuPage" Spacing="0" IsVisible="False">
+            <StackPanel IsVisible="{Binding IsContextMenuSupported}">
+              <Border BorderBrush="{DynamicResource MrBorder}" BorderThickness="0,0,0,1" Padding="0,16">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="6" MaxWidth="520">
+                    <TextBlock FontSize="14" FontWeight="SemiBold" Text="文件夹空白处右键菜单" />
+                    <TextBlock FontSize="12" LineHeight="18" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="在文件夹内部空白处右击时显示“通过 Markdown Reader 打开”，点击直接用本阅读器打开该文件夹。Windows 11 默认位于右键的“显示更多选项”中。" />
+                  </StackPanel>
+                  <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding IsBackgroundMenuEnabled, Mode=TwoWay}" OnContent="已注入" OffContent="未注入" />
+                </Grid>
+              </Border>
+
+              <Border BorderBrush="{DynamicResource MrBorder}" BorderThickness="0,0,0,1" Padding="0,16">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="6" MaxWidth="520">
+                    <TextBlock FontSize="14" FontWeight="SemiBold" Text="Markdown 文件右键菜单" />
+                    <TextBlock FontSize="12" LineHeight="18" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="在 .md / .markdown / .mdown 文件上右击时显示“Markdown Reader”，点击直接打开该文件。仅当前用户生效（HKCU），无需管理员权限。" />
+                  </StackPanel>
+                  <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding IsFileMenuEnabled, Mode=TwoWay}" OnContent="已注入" OffContent="未注入" />
+                </Grid>
+              </Border>
+
+              <Border BorderBrush="{DynamicResource MrBorder}" BorderThickness="0,0,0,1" Padding="0,16">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="6" MaxWidth="520">
+                    <TextBlock FontSize="14" FontWeight="SemiBold" Text="注册为“默认打开方式”候选" />
+                    <TextBlock FontSize="12" LineHeight="18" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="开启后，Markdown Reader 会出现在文件右键「打开方式 → 选择其他应用」以及系统「设置 → 默认应用」列表中，可设为 .md 等文件的默认打开方式。受 Windows 安全限制，程序不能静默指定默认，首次需手动选择（勾选“始终”）。仅当前用户（HKCU）生效，取消时只清理本程序写入的注册表项。" />
+                  </StackPanel>
+                  <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding IsFileAssociationCandidateEnabled, Mode=TwoWay}" OnContent="已注册" OffContent="未注册" />
+                </Grid>
+              </Border>
+
+              <StackPanel Orientation="Horizontal" Margin="0,16,0,0" Spacing="10">
+              <Button Content="打开系统默认应用设置" Click="OnOpenDefaultAppsClick" Padding="14,7" CornerRadius="7"
+                      Background="{DynamicResource MrBgElevated}" Foreground="{DynamicResource MrText}"
+                      BorderBrush="{DynamicResource MrBorder}" BorderThickness="1" />
+            </StackPanel>
+
+            <StackPanel Margin="0,14,0,0" Spacing="6">
+                <TextBlock FontSize="12" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="• 菜单项带有 MarkdownReader 图标；移动了 exe 位置后请重新开关一次以更新注册路径。" />
+                <TextBlock FontSize="12" Foreground="{DynamicResource MrTextMuted}" TextWrapping="Wrap" Text="• 每次从右键菜单或默认打开方式启动会在新窗口中打开阅读器；移动了 exe 位置后请重新开关一次以更新注册路径。" />
+              </StackPanel>
+            </StackPanel>
+
+            <TextBlock IsVisible="{Binding !IsContextMenuSupported}" FontSize="13" Foreground="{DynamicResource MrTextMuted}" Text="右键菜单注入集成目前仅在 Windows 系统支持。" />
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+
+      <Border Grid.Row="2"
+              Background="{DynamicResource MrBgApp}"
+              BorderBrush="{DynamicResource MrBorder}"
+              BorderThickness="0,1,0,0"
+              Padding="28,0">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource MrTextMuted}" Text="更改已实时生效并自动保存" />
+          <Button Grid.Column="1" Classes="done" VerticalAlignment="Center" Click="OnDoneClick" Content="完成" />
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

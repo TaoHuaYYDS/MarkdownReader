@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>MarkdownReader.Core</RootNamespace>
+    <AssemblyName>MarkdownReader.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,29 @@
+# 编译与构建输出
+bin/
+obj/
+publish/
+*.binlog
+TestResults/
+
+# 本地隔离缓存与前端依赖
+.tmp/
+node_modules/
+
+# IDE 配置与用户临时文件
+.vs/
+.idea/
+*.user
+*.suo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# WorkBuddy 工作区数据（不提交）
+.workbuddy/
+
+# 交接与设计文档（仅本地保留，不进入公开仓库）
+/Prompt.md
+/docs/
+
+# 注意：src/MarkdownReader.App/Assets/Reader/ 是 Web 阅读器构建产物，需随仓库提交，不要加入忽略。
