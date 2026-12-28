@@ -26,7 +26,54 @@ public sealed class SettingsServiceTests : TestTempDirectory
         Assert.Equal(PanelLayoutKind.LeftExplorerRightOutline, result.Settings.PanelLayout);
         Assert.Equal(PanelStackOrder.ExplorerTop, result.Settings.PanelStackOrder);
         Assert.Equal(260, result.Settings.StackedColumnWidth);
+        Assert.Empty(result.Settings.RecentFiles);
+        Assert.Empty(result.Settings.RecentFolders);
         Assert.False(File.Exists(Path.Combine(BasePath, "settings-data", "settings.json")));
+    }
+
+    [Fact]
+    public async Task SaveAndLoad_RoundTripsRecentHistory()
+    {
+        var files = new List<string> { Path.Combine(BasePath, "a.md"), Path.Combine(BasePath, "b.md") };
+        var folders = new List<string> { Path.Combine(BasePath, "notes") };
+        var settings = AppSettings.CreateDefault();
+        settings.RecentFiles = files;
+        settings.RecentFolders = folders;
+
+        await _service.SaveAsync(settings);
+        var loaded = await _service.LoadAsync();
+        Assert.False(loaded.UsedDefaults);
+        Assert.Equal(files, loaded.Settings.RecentFiles);
+        Assert.Equal(folders, loaded.Settings.RecentFolders);
+    }
+
+    [Fact]
+    public async Task LoadAsync_NormalizesRecentHistory()
+    {
+        var fileA = Path.Combine(BasePath, "notes", "a.md");
+        var fileItems = new List<object> { $"  {fileA}  ", fileA };
+        for (var i = 0; i < 12; i++)
+        {
+            fileItems.Add(Path.Combine(BasePath, $"doc{i}.md"));
+        }
+
+        var folderA = Path.Combine(BasePath, "notes");
+        var folderWork = Path.Combine(BasePath, "work");
+        var raw = JsonSerializer.Serialize(new
+        {
+            schemaVersion = 1,
+            recentFiles = fileItems,
+            recentFolders = new object[] { folderA + Path.DirectorySeparatorChar, folderA, "   ", 123, folderWork },
+        });
+        Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
+        await File.WriteAllTextAsync(SettingsPath, raw);
+
+        var result = await _service.LoadAsync();
+        Assert.False(result.UsedDefaults);
+        Assert.Equal(BaseData.MaxRecentFiles, result.Settings.RecentFiles.Count);
+        Assert.Equal(fileA, result.Settings.RecentFiles[0]);
+        Assert.Equal(Path.Combine(BasePath, "doc8.md"), result.Settings.RecentFiles[9]);
+        Assert.Equal(new[] { folderA, folderWork }, result.Settings.RecentFolders);
     }
 
     [Fact]

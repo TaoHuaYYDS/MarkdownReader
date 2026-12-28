@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:MarkdownReader.App.ViewModels"
         xmlns:controls="using:MarkdownReader.App.Controls"
+        xmlns:primitives="using:Avalonia.Controls.Primitives"
         x:Class="MarkdownReader.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding Title}"
@@ -28,6 +29,7 @@
     <StreamGeometry x:Key="IconReveal">M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z</StreamGeometry>
     <StreamGeometry x:Key="FolderBackShape">M3.2,2.6 H6.3 L8.3,4.2 H12.8 Q14,4.2 14,5.4 V10.8 Q14,12 12.8,12 H3.2 Q2,12 2,10.8 V3.8 Q2,2.6 3.2,2.6 Z</StreamGeometry>
     <StreamGeometry x:Key="IconRefresh">M13.6,5.8 C12.8,3.8 10.9,2.5 8.6,2.5 C5.2,2.5 2.6,5.2 2.6,8.4 C2.6,11.6 5.2,14.2 8.6,14.2 C11.2,14.2 13.4,12.6 14.1,10.3 M13.6,2.2 L13.6,5.8 L10.2,5.8</StreamGeometry>
+    <StreamGeometry x:Key="IconHistory">M2.6,5.2 A5.6,5.6 0 1 1 2.7,10.9 M2.6,2.2 V5.4 H5.8 M8,4.6 V8.1 L10.4,9.5</StreamGeometry>
     <StreamGeometry x:Key="FolderFrontShape">M2.8,6.2 H13.2 Q14.3,6.2 14.3,7.3 V11.3 Q14.3,12.4 13.2,12.4 H2.8 Q1.7,12.4 1.7,11.3 V7.3 Q1.7,6.2 2.8,6.2 Z</StreamGeometry>
     <StreamGeometry x:Key="IconSettings">M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z</StreamGeometry>
   </Window.Resources>
@@ -258,15 +260,18 @@
               IsVisible="{Binding IsExplorerVisible}">
         <Grid>
           <Grid RowDefinitions="42,Auto,*">
-            <Grid Grid.Row="0" Margin="12,0,8,0" ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+            <Grid Grid.Row="0" Margin="12,0,8,0" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto">
               <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MrTextMuted}" Text="文件浏览器" />
               <Button Grid.Column="1" Classes="icon-button" Width="18" Height="18" Margin="4,0,0,0" Padding="0" VerticalAlignment="Center" Click="OnRefreshExplorerClick" ToolTip.Tip="刷新文件列表">
                 <Path Width="11" Height="11" Stretch="Uniform" Data="{StaticResource IconRefresh}" Stroke="{DynamicResource MrTextSecondary}" StrokeThickness="1.4" StrokeLineCap="Round" StrokeJoin="Round" />
               </Button>
-              <Button Grid.Column="3" Classes="icon-button" Width="28" Height="28" VerticalAlignment="Center" Click="OnOpenFileClick" ToolTip.Tip="打开 Markdown 文件">
+              <Button x:Name="RecentButton" Grid.Column="3" Classes="icon-button" Width="28" Height="28" VerticalAlignment="Center" Click="OnRecentClick" ToolTip.Tip="最近打开">
+                <Path Width="16" Height="16" Stretch="Uniform" Data="{StaticResource IconHistory}" Stroke="{DynamicResource MrTextSecondary}" StrokeThickness="1.3" StrokeLineCap="Round" StrokeJoin="Round" />
+              </Button>
+              <Button Grid.Column="4" Classes="icon-button" Width="28" Height="28" VerticalAlignment="Center" Click="OnOpenFileClick" ToolTip.Tip="打开 Markdown 文件">
                 <Path Width="16" Height="16" Stretch="Uniform" Data="{StaticResource IconOpenFile}" Stroke="{DynamicResource MrTextSecondary}" StrokeThickness="1.3" StrokeLineCap="Round" StrokeJoin="Round" />
               </Button>
-              <Button Grid.Column="4" Classes="icon-button" Width="28" Height="28" VerticalAlignment="Center" Click="OnOpenFolderClick" ToolTip.Tip="打开文件夹">
+              <Button Grid.Column="5" Classes="icon-button" Width="28" Height="28" VerticalAlignment="Center" Click="OnOpenFolderClick" ToolTip.Tip="打开文件夹">
                 <Viewbox Width="20" Height="20">
                   <Canvas Width="16" Height="16">
                     <Path Data="{StaticResource FolderBackShape}" Fill="#FCC32E" Stroke="#DCA00A" StrokeThickness="0.5" StrokeJoin="Round" />
@@ -294,7 +299,7 @@
                             <PathIcon Width="14" Height="14" Data="{StaticResource IconFolder}" IsVisible="{Binding IsDirectory}" />
                             <PathIcon Width="14" Height="14" Data="{StaticResource IconFile}" IsVisible="{Binding !IsDirectory}" />
                           </Grid>
-                          <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis" controls:TrimmedToolTip.ShowWhenTrimmed="True" />
                           <TextBlock Grid.Column="3" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource MrTextMuted}" Text="…" IsVisible="{Binding IsLoading}" />
                         </Grid>
                       </Button>
@@ -408,7 +413,7 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:OutlineItemViewModel">
                     <Button Classes="outline-item" Classes.active="{Binding IsActive}" Padding="{Binding RowPadding}" Click="OnOutlineItemClick">
-                      <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Text}" />
+                      <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" controls:TrimmedToolTip.ShowWhenTrimmed="True" />
                     </Button>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
@@ -421,6 +426,12 @@
         </Grid>
       </Border>
     </Grid>
+
+    <primitives:Popup x:Name="RecentPopup" Placement="BottomEdgeAlignedLeft" IsLightDismissEnabled="True">
+      <primitives:Popup.Child>
+        <controls:RecentMenuView CloseRequested="OnRecentMenuCloseRequested" />
+      </primitives:Popup.Child>
+    </primitives:Popup>
 
     <Border x:Name="GripNorth" Grid.RowSpan="2" Height="6" VerticalAlignment="Top" Background="Transparent" Tag="North" ZIndex="90" PointerPressed="OnResizeGripPointerPressed" PointerMoved="OnResizeGripPointerMoved" PointerReleased="OnResizeGripPointerReleased" PointerCaptureLost="OnResizeGripLostMouseCapture" />
     <Border x:Name="GripSouth" Grid.RowSpan="2" Height="6" VerticalAlignment="Bottom" Background="Transparent" Tag="South" ZIndex="90" PointerPressed="OnResizeGripPointerPressed" PointerMoved="OnResizeGripPointerMoved" PointerReleased="OnResizeGripPointerReleased" PointerCaptureLost="OnResizeGripLostMouseCapture" />

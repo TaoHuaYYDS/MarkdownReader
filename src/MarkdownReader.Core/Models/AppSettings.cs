@@ -16,6 +16,8 @@ public sealed class AppSettings
     public PanelStackOrder PanelStackOrder { get; set; } = PanelStackOrder.ExplorerTop;
     public double StackedColumnWidth { get; set; } = 260;
     public string? LastFolderPath { get; set; }
+    public List<string> RecentFiles { get; set; } = new();
+    public List<string> RecentFolders { get; set; } = new();
 
     public static AppSettings CreateDefault() => new();
 }

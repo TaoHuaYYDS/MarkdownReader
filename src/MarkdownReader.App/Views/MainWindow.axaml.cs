@@ -7,6 +7,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Platform;
 using Avalonia.Interactivity;
 using MarkdownReader.App.Common;
+using MarkdownReader.App.Controls;
 using MarkdownReader.App.ViewModels;
 
 namespace MarkdownReader.App.Views;
@@ -112,6 +113,22 @@ public partial class MainWindow : Window
     private async void OnOpenFolderClick(object? sender, RoutedEventArgs e)
     {
         await _viewModel.OpenFolderAsync(this);
+    }
+
+    private void OnRecentClick(object? sender, RoutedEventArgs e)
+    {
+        if (RecentPopup.Child is RecentMenuView menu)
+        {
+            menu.Bind(_viewModel);
+        }
+
+        RecentPopup.PlacementTarget = RecentButton;
+        RecentPopup.IsOpen = true;
+    }
+
+    private void OnRecentMenuCloseRequested(object? sender, EventArgs e)
+    {
+        RecentPopup.IsOpen = false;
     }
 
     private void OnToggleLeftSidebarClick(object? sender, RoutedEventArgs e)
@@ -224,6 +241,13 @@ public partial class MainWindow : Window
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
+        if (e.Key == Key.Escape && RecentPopup.IsOpen)
+        {
+            RecentPopup.IsOpen = false;
+            e.Handled = true;
+            return;
+        }
+
         if (_viewModel.IsEditMode && e.Key == Key.S
             && ((e.KeyModifiers & KeyModifiers.Control) != 0 || (e.KeyModifiers & KeyModifiers.Meta) != 0))
         {

@@ -72,4 +72,16 @@ public static class UiText
     public const string DocumentRenderFailed = "文档渲染失败，请重试";
     public const string NoReaderAssets = "未找到正文阅读器资源，请先构建 src/web/reader";
     public const string WebViewUnavailable = "当前系统未检测到可用的 WebView 运行库";
+    public const string AboutTitle = "关于";
+    public const string AboutVersionFormat = "版本 {0}";
+    public const string AboutDescription = "轻量、简洁的 Markdown 阅读与编辑器";
+    public const string AboutLicenseLabel = "许可证";
+    public const string AboutLicenseValue = "MIT License";
+    public const string AboutCopyrightLabel = "版权";
+    public const string AboutCopyrightValue = "Copyright © 2026 TaoHua";
+    public const string RecentEmpty = "暂无最近打开的历史记录";
+    public const string RecentOpenHint = "点击条目打开";
+    public const string RecentClearAll = "清空历史";
+    public const string RecentFileUnavailable = "该文件不存在或格式不受支持，已从历史中移除";
+    public const string RecentFolderUnavailable = "该文件夹不存在，已从历史中移除";
 }

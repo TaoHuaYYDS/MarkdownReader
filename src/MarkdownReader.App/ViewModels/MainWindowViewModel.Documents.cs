@@ -150,6 +150,7 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
+        RecordRecentFile(path);
         SyncEditorOnDocumentLoaded(document);
         _readerServer.SetDocument(document);
         var docId = _readerServer.CurrentDocumentId;
@@ -309,6 +310,7 @@ public sealed partial class MainWindowViewModel
         Explorer.SetSelectedPath(null);
         Outline.ResetForNoDocument();
         EnterDormantState();
+        RecordRecentFolder(_rootPath);
         AppLog.Info($"Opened folder: {_rootPath} (visibleNodes={Explorer.VisibleNodes.Count}, empty={Explorer.IsRootEmpty})");
         return true;
     }

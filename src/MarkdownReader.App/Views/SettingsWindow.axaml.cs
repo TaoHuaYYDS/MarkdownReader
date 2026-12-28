@@ -36,6 +36,8 @@ public partial class SettingsWindow : Window
 
     private void OnMenuContextMenuClick(object? sender, RoutedEventArgs e) => ShowPage(3);
 
+    private void OnMenuAboutClick(object? sender, RoutedEventArgs e) => ShowPage(4);
+
     private void ShowPage(int page)
     {
         if (page == 3)
@@ -47,16 +49,19 @@ public partial class SettingsWindow : Window
         LayoutPage.IsVisible = page == 1;
         TypographyPage.IsVisible = page == 2;
         ContextMenuPage.IsVisible = page == 3;
+        AboutPage.IsVisible = page == 4;
         MenuThemeButton.Classes.Set("active", page == 0);
         MenuLayoutButton.Classes.Set("active", page == 1);
         MenuTypographyButton.Classes.Set("active", page == 2);
         MenuContextMenuButton.Classes.Set("active", page == 3);
+        MenuAboutButton.Classes.Set("active", page == 4);
         PageTitleText.Text = page switch
         {
             0 => "外观主题",
             1 => "面板布局",
             2 => "字体与排版",
-            _ => "右键与关联",
+            3 => "右键与关联",
+            _ => UiText.AboutTitle,
         };
     }
 

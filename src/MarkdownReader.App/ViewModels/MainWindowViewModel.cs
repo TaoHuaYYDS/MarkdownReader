@@ -231,6 +231,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
 
         var loadResult = await _settingsService.LoadAsync();
         _settings = loadResult.Settings;
+        InitializeRecentCollections();
         AppLog.Info($"Settings loaded: theme={_settings.Theme}, fontSize={_settings.FontSize}, lineHeight={_settings.LineHeight}, width={_settings.ReadingWidth}, usedDefaults={loadResult.UsedDefaults}");
         if (!string.IsNullOrEmpty(loadResult.Warning))
         {

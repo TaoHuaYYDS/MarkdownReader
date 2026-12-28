@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MarkdownReader.App.ViewModels"
+             x:Class="MarkdownReader.App.Controls.RecentMenuView"
+             x:DataType="vm:MainWindowViewModel">
+  <UserControl.Resources>
+    <StreamGeometry x:Key="RecentFileIcon">M4,2.2 L9.2,2.2 L12.5,5.5 L12.5,13.8 L4,13.8 Z</StreamGeometry>
+    <StreamGeometry x:Key="RecentFolderIcon">M2.5,4.2 L6.4,4.2 L8,6.1 L13.5,6.1 L13.5,13 L2.5,13 Z</StreamGeometry>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="Button.recent-row">
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.recent-row:pointerover">
+      <Setter Property="Background" Value="{DynamicResource MrBgHover}" />
+    </Style>
+    <Style Selector="Button.recent-row PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource MrTextMuted}" />
+    </Style>
+    <Style Selector="Button.recent-clear">
+      <Setter Property="Height" Value="26" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="Foreground" Value="{DynamicResource MrTextMuted}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.recent-clear:pointerover">
+      <Setter Property="Background" Value="{DynamicResource MrBgHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource MrText}" />
+    </Style>
+    <Style Selector="Button.recent-clear:disabled">
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+  </UserControl.Styles>
+
+  <Border Width="640"
+          Background="{DynamicResource MrBgElevated}"
+          BorderBrush="{DynamicResource MrBorderStrong}"
+          BorderThickness="1"
+          CornerRadius="8"
+          ClipToBounds="True">
+    <Grid RowDefinitions="Auto,Auto">
+      <ScrollViewer Grid.Row="0" MaxHeight="430" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" AllowAutoHide="False">
+        <StackPanel Margin="6,8,6,6">
+          <!-- 上半部分：最近打开的文件夹 -->
+          <ItemsControl ItemsSource="{Binding RecentFolders}" IsVisible="{Binding HasRecentFolders}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:RecentItemViewModel">
+                <Button Classes="recent-row" Click="OnRecentItemClick">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+                    <PathIcon Grid.Column="0" Width="14" Height="14" VerticalAlignment="Center" Data="{StaticResource RecentFolderIcon}" />
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource MrText}" Text="{Binding FullPath}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FullPath}" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- 分割线 -->
+          <Border Height="1" Margin="8,5" Background="{DynamicResource MrBorder}" IsVisible="{Binding ShowRecentDivider}" />
+
+          <!-- 下半部分：最近打开的文件 -->
+          <ItemsControl ItemsSource="{Binding RecentFiles}" IsVisible="{Binding HasRecentFiles}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:RecentItemViewModel">
+                <Button Classes="recent-row" Click="OnRecentItemClick">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+                    <PathIcon Grid.Column="0" Width="14" Height="14" VerticalAlignment="Center" Data="{StaticResource RecentFileIcon}" />
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource MrText}" Text="{Binding FullPath}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FullPath}" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <TextBlock x:Name="EmptyText" Margin="14,28,14,28" HorizontalAlignment="Center" FontSize="12.5" Foreground="{DynamicResource MrTextMuted}" IsVisible="{Binding !HasRecentItems}" />
+        </StackPanel>
+      </ScrollViewer>
+
+      <Border Grid.Row="1" BorderBrush="{DynamicResource MrBorder}" BorderThickness="0,1,0,0" Padding="12,7,10,7">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock x:Name="HintText" Grid.Column="0" VerticalAlignment="Center" FontSize="11.5" Foreground="{DynamicResource MrTextMuted}" />
+          <Button x:Name="ClearButton" Grid.Column="1" Classes="recent-clear" IsEnabled="{Binding HasRecentItems}" Click="OnClearRecentClick" />
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>

@@ -69,6 +69,7 @@ public sealed partial class MainWindowViewModel
                 _readerServer.SetRoot(parentDir);
                 _settings.LastFolderPath = parentDir;
                 ScheduleSettingsSave();
+                RecordRecentFolder(parentDir);
             }
         }
 

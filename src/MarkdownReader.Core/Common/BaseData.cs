@@ -9,6 +9,9 @@ public static class BaseData
     public const string WebViewDataFolderName = "webview";
     public const int SettingsSchemaVersion = 1;
     public const int MaxHrefLength = 4096;
+    public const int MaxRecentFiles = 10;
+    public const int MaxRecentFolders = 10;
+    public const int MaxRecentPathLength = 4096;
     public const long LargeDocumentByteThreshold = 5 * 1024 * 1024;
     public const int LargeDocumentLineThreshold = 20000;
 

@@ -159,6 +159,8 @@ public sealed class SettingsService : ISettingsService
             PanelStackOrder = ParsePanelStackOrder(ReadString(root, "panelStackOrder")),
             StackedColumnWidth = ReadDouble(root, "stackedColumnWidth", defaults.StackedColumnWidth),
             LastFolderPath = ReadNullableString(root, "lastFolderPath"),
+            RecentFiles = ReadStringList(root, "recentFiles"),
+            RecentFolders = ReadStringList(root, "recentFolders"),
         };
     }
 
@@ -188,6 +190,46 @@ public sealed class SettingsService : ISettingsService
         }
         settings.FontFamily = NormalizeOptional(settings.FontFamily, 256);
         settings.LastFolderPath = NormalizeOptional(settings.LastFolderPath, 4096);
+        settings.RecentFiles = NormalizeRecentPaths(settings.RecentFiles, BaseData.MaxRecentFiles, trimTrailingSeparator: false);
+        settings.RecentFolders = NormalizeRecentPaths(settings.RecentFolders, BaseData.MaxRecentFolders, trimTrailingSeparator: true);
+    }
+
+    private static List<string> NormalizeRecentPaths(IEnumerable<string?>? values, int maxCount, bool trimTrailingSeparator)
+    {
+        var result = new List<string>();
+        if (values is null || maxCount <= 0)
+        {
+            return result;
+        }
+
+        var comparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+        var seen = new HashSet<string>(comparer);
+        foreach (var value in values)
+        {
+            var normalized = NormalizeOptional(value, BaseData.MaxRecentPathLength);
+            if (normalized is null)
+            {
+                continue;
+            }
+
+            if (trimTrailingSeparator)
+            {
+                normalized = Path.TrimEndingDirectorySeparator(normalized);
+            }
+
+            if (string.IsNullOrWhiteSpace(normalized) || !seen.Add(normalized))
+            {
+                continue;
+            }
+
+            result.Add(normalized);
+            if (result.Count >= maxCount)
+            {
+                break;
+            }
+        }
+
+        return result;
     }
 
     private static bool IsDefined(ThemeKind theme)
@@ -255,6 +297,25 @@ public sealed class SettingsService : ISettingsService
     {
         var value = ReadString(root, propertyName);
         return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    }
+
+    private static List<string> ReadStringList(JsonElement root, string propertyName)
+    {
+        var result = new List<string>();
+        if (!root.TryGetProperty(propertyName, out var value) || value.ValueKind != JsonValueKind.Array)
+        {
+            return result;
+        }
+
+        foreach (var item in value.EnumerateArray())
+        {
+            if (item.ValueKind == JsonValueKind.String && item.GetString() is { } text)
+            {
+                result.Add(text);
+            }
+        }
+
+        return result;
     }
 
     private static double ReadDouble(JsonElement root, string propertyName, double fallback)
