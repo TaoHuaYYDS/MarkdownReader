@@ -1,10 +1,13 @@
 import 'katex/dist/katex.min.css';
 import './styles.css';
 import './plugins.css';
+import './mermaid.css';
 import { installBridge, sendToHost } from './bridge.js';
 import { createMarkdownEngine, setCurrentDocId } from './markdown.js';
 import { sanitizeHtml } from './sanitize.js';
 import { resetMermaid, rerenderForTheme } from './mermaid.js';
+import { decorateMermaidZoom, handleMermaidZoomClick, clearMermaidZoom } from './mermaidZoom.js';
+import { renderCopySymbol } from './copyButton.js';
 import { initPreviewSync, handlePreviewUpdate, setEditSyncMode, scrollPreviewToRatio, notifyHeadingEditorScroll } from './previewSync.js';
 
 const PROTOCOL_VERSION = 1;
@@ -130,32 +133,31 @@ function decorateDocument(root) {
     button.type = 'button';
     button.className = 'mr-copy-btn';
     button.dataset.copyState = 'idle';
-    button.textContent = '复制';
     button.setAttribute('aria-label', '复制代码');
+    button.title = '复制代码';
+    renderCopySymbol(button, 'idle');
     toolbar.append(button);
   }
+
+  decorateMermaidZoom(root);
 }
 
-function makeCopyText(button) {
-  if (button.classList.contains('mr-copy-source-btn')) {
-    return '复制源码';
-  }
-
-  return '复制';
+function makeCopyLabel(button) {
+  return button.classList.contains('mr-copy-source-btn') ? '复制源码' : '复制代码';
 }
 
 function setCopyState(button, copyState) {
   button.dataset.copyState = copyState;
-  const idleText = makeCopyText(button);
-  if (copyState === 'pending') {
-    button.textContent = '复制中…';
-  } else if (copyState === 'ok') {
-    button.textContent = '已复制';
-  } else if (copyState === 'fail') {
-    button.textContent = '复制失败';
-  } else {
-    button.textContent = idleText;
-  }
+  const label = copyState === 'pending'
+    ? '复制中…'
+    : copyState === 'ok'
+      ? '已复制'
+      : copyState === 'fail'
+        ? '复制失败'
+        : makeCopyLabel(button);
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  renderCopySymbol(button, copyState);
 }
 
 function handleCopyClick(button) {
@@ -309,6 +311,7 @@ async function loadDocument(message) {
   headings = [];
   setCurrentDocId(docId);
   clearPendingCopies();
+  clearMermaidZoom();
 
   content.classList.add('mr-loading');
   content.setAttribute('aria-busy', 'true');
@@ -425,6 +428,13 @@ function handleLinkClick(event) {
 function onDocumentClick(event) {
   const target = event.target instanceof Element ? event.target : null;
   if (!target) {
+    return;
+  }
+
+  const zoomButton = target.closest('.mr-zoom-btn');
+  if (zoomButton && content.contains(zoomButton)) {
+    event.preventDefault();
+    handleMermaidZoomClick(zoomButton);
     return;
   }
 

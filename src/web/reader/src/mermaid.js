@@ -1,4 +1,5 @@
 import { sanitizeSvg } from './sanitize.js';
+import { renderCopySymbol } from './copyButton.js';
 
 let mermaidApi = null;
 let mermaidLoadPromise = null;
@@ -66,6 +67,7 @@ function configure(tokens, isDark) {
   mermaidApi.initialize({
     startOnLoad: false,
     securityLevel: 'strict',
+    htmlLabels: false,
     theme: 'base',
     darkMode: !!isDark,
     themeVariables: {
@@ -105,7 +107,9 @@ function buildErrorCard(source, error) {
   copy.type = 'button';
   copy.className = 'mr-copy-btn mr-copy-source-btn';
   copy.dataset.copyState = 'idle';
-  copy.textContent = '复制源码';
+  copy.setAttribute('aria-label', '复制源码');
+  copy.title = '复制源码';
+  renderCopySymbol(copy, 'idle');
 
   const pre = document.createElement('pre');
   pre.className = 'mr-mermaid-error-source';

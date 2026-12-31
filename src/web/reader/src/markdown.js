@@ -239,7 +239,7 @@ function renderFence(tokens, idx) {
   const code = token.content || '';
 
   if (language === 'mermaid') {
-    return `<div class="mr-mermaid"${sourceLineAttr(token)} data-state="pending"><pre class="mr-mermaid-source">${escapeHtml(code)}</pre><div class="mr-mermaid-output"></div></div>\n`;
+    return `<div class="mr-mermaid"${sourceLineAttr(token)} data-state="pending"><pre class="mr-mermaid-source">${escapeHtml(code)}</pre><div class="mr-mermaid-scroll"><div class="mr-mermaid-output"></div></div></div>\n`;
   }
 
   const highlighted = highlightCode(code, language) ?? escapeHtml(code);

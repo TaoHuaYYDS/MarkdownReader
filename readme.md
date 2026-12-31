@@ -1,6 +1,6 @@
 # Markdown Reader
 
-> 当前版本 **0.0.2**　|　许可证：[MIT](LICENSE)（Copyright © 2026 TaoHua）　|　预编译包：Windows 10/11 x64
+> 当前版本 **0.0.3**　|　许可证：[MIT](LICENSE)（Copyright © 2026 TaoHua）　|　预编译包：Windows 10/11 x64
 
 Markdown Reader 是一款轻量、干净的 Markdown 阅读与编辑工具。界面外壳由 Avalonia 构建，正文交给本地 Web 阅读器渲染（markdown-it / KaTeX / Mermaid / highlight.js / DOMPurify），在宽屏下提供安静、舒展的阅读体验。既可以只打开一个 Markdown 文档，也可以打开整个文件夹按目录浏览；支持边改边看的实时编辑，并可在 Windows 资源管理器中通过右键菜单直接打开。
 
@@ -185,8 +185,8 @@ dotnet publish MarkdownReader.App/MarkdownReader.App.csproj -c Release -o ./publ
 
 - 两种形态在 Windows 上都需要 WebView2 Runtime。独立部署只免装 .NET 运行时，并不是完全免安装。
 - 打包 zip 前先删除发布目录中的 `*.pdb`（Avalonia / SkiaSharp 的原生调试符号，运行不需要），只取对应 `publish/` 目录的内容，并附上仓库根目录的 `LICENSE`、`THIRD-PARTY-NOTICES.md` 和 `readme.md`。推荐命名：
-  - `MarkdownReader-0.0.2-win-x64.zip`（独立部署）
-  - `MarkdownReader-0.0.2-framework-dependent.zip`（框架依赖，含全平台原生库）
+  - `MarkdownReader-0.0.3-win-x64.zip`（独立部署）
+  - `MarkdownReader-0.0.3-framework-dependent.zip`（框架依赖，含全平台原生库）
 - 不要把 `.workbuddy/`、`src/.tmp/`、`bin/`、`obj/` 打进压缩包。
 - 框架依赖版虽然带有全平台原生库，但 macOS / Linux 只保留了代码分支与路径抽象，未做真机验收；Windows 10 / 11 是目前唯一实测平台。
 

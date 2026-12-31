@@ -212,7 +212,7 @@ samp {
   justify-content: flex-end;
   gap: 8px;
   min-height: 28px;
-  padding: 0 8px;
+  padding: 4px 4px;
   font-size: 0.78em;
   color: var(--mr-text-muted, #5b6571);
 }
@@ -242,19 +242,32 @@ samp {
 }
 
 .mr-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  border: 0;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border: 1px solid var(--mr-border, #e3e6ea);
   border-radius: 5px;
-  padding: 2px 8px;
   font: inherit;
+  font-size: 0.82em;
+  line-height: 1;
   color: var(--mr-text-muted, #5b6571);
-  background: transparent;
+  background: var(--mr-bg-elevated, #ffffff);
   cursor: pointer;
 }
 
-.mr-copy-btn:hover {
+.mr-copy-btn:hover:not(:disabled) {
   color: var(--mr-text, #1f2328);
   background: var(--mr-bg-hover, #eaedf1);
+  border-color: var(--mr-border-strong, #cbd1d9);
+}
+
+.mr-copy-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .mr-copy-btn[data-copy-state="ok"] {
@@ -263,6 +276,28 @@ samp {
 
 .mr-copy-btn[data-copy-state="fail"] {
   color: var(--mr-danger, #b42318);
+}
+
+.mr-copy-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.mr-copy-icon rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.mr-copy-icon .mr-copy-front {
+  fill: var(--mr-bg-elevated, #ffffff);
+}
+
+.mr-copy-symbol {
+  display: block;
+  font-size: 0.95em;
+  line-height: 1;
 }
 
 .hljs-keyword,
@@ -427,39 +462,6 @@ abbr[title] {
   font-family: "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-.mr-mermaid {
-  margin: 1em 0;
-  padding: 16px;
-  background: var(--mr-code-bg, #f6f8fa);
-  border: 1px solid var(--mr-border, #e3e6ea);
-  border-radius: 8px;
-  overflow-x: auto;
-  text-align: center;
-}
-
-.mr-mermaid[data-state="error"] {
-  border-color: var(--mr-danger, #b42318);
-  text-align: left;
-}
-
-.mr-mermaid-source {
-  display: none;
-}
-
-.mr-mermaid[data-state="pending"]::before,
-.mr-mermaid[data-state="rendering"]::before {
-  content: "图表渲染中…";
-  display: block;
-  padding: 18px 0;
-  color: var(--mr-text-muted, #5b6571);
-  font-size: 0.88em;
-}
-
-.mr-mermaid-output svg {
-  max-width: 100%;
-  height: auto;
 }
 
 .mr-mermaid-error {
